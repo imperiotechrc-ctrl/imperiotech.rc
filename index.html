@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imperio Tech | Desarrollo web, apps Android y sistemas a medida en Río Cuarto</title>
+  <meta name="description" content="Desarrollamos páginas web, aplicaciones Android, sistemas de gestión a medida y diseño gráfico para comercios, emprendimientos e instituciones. Río Cuarto, Córdoba, Argentina.">
+  <meta name="theme-color" content="#0A0C10">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Imperio Tech | Sistemas, apps y webs a medida">
+  <meta property="og:description" content="Desarrollo web, apps Android, sistemas de gestión y diseño gráfico desde Río Cuarto, Córdoba.">
+
+  <!-- Favicon: monograma IT con corona, en SVG embebido -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23000'/%3E%3Cpath d='M12 19 14 10 20 15 24 8 28 15 34 10 36 19Z' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M14 27h4v13h-4zM22 27h14v4h-5v9h-4v-9h-5z' fill='%23D4AF37'/%3E%3C/svg%3E">
+
+  <!-- Tipografías: Plus Jakarta Sans (texto y títulos) + JetBrains Mono (detalles técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0A0C10',      // fondo profundo
+            coal: '#12151C',     // tarjetas
+            line: '#222733',     // bordes sutiles
+            smoke: '#F3F4F6',    // texto principal
+            mute: '#9CA3AF',     // texto secundario
+            gold: { DEFAULT: '#D4AF37', hover: '#E5C158' }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #0A0C10; color: #F3F4F6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    section[id], footer[id] { scroll-margin-top: 80px; }
+    ::selection { background: #D4AF37; color: #0A0C10; }
+    :focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; border-radius: 6px; }
+
+    /* Retícula técnica sutil (hero y fallbacks de imagen) */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, #222733 1px, transparent 1px),
+        linear-gradient(to bottom, #222733 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+              mask-image: radial-gradient(circle at center, #000 0%, transparent 75%);
+    }
+
+    /* Momento principal de la página: la corona y el monograma se dibujan al cargar */
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s .25s cubic-bezier(.65,0,.35,1) forwards; }
+    .fillin { fill-opacity: 0; animation: fillin .9s 1.6s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fillin { to { fill-opacity: 1; } }
+
+    /* Aparición de tarjetas al filtrar (responde a una acción del usuario) */
+    .pop { animation: pop .35s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Toast */
+    #toast { transition: opacity .25s ease, transform .25s ease; }
+    #toast[data-show="false"] { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .draw { animation: none; stroke-dashoffset: 0; }
+      .fillin { animation: none; fill-opacity: 1; }
+      .pop { animation: none; }
+      * { transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <!-- Datos estructurados para buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Imperio Tech",
+    "description": "Desarrollo de páginas web, aplicaciones Android, sistemas de gestión a medida y diseño gráfico.",
+    "email": "imperiotech.rc@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Río Cuarto", "addressRegion": "Córdoba", "addressCountry": "AR" },
+    "sameAs": ["https://www.instagram.com/imperio.techrc/"]
+  }
+  </script>
+</head>
+
+<body class="font-sans">
+
+  <!-- =========================================================
+       SPRITE SVG: logo y set de íconos reutilizables
+       ========================================================= -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Logo: monograma "IT" con corona geométrica -->
+      <symbol id="logo-it" viewBox="0 0 48 48">
+        <rect x="1" y="1" width="46" height="46" rx="10" fill="#000" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.2"/>
+        <path d="M12 19 14 10 20 15 24 8 28 15 34 10 36 19Z" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="14" cy="10" r="1.3" fill="#D4AF37"/><circle cx="24" cy="8" r="1.3" fill="#D4AF37"/><circle cx="34" cy="10" r="1.3" fill="#D4AF37"/>
+        <path d="M14 27h4v13h-4zM22 27h14v4h-5v9h-4v-9h-5z" fill="#D4AF37"/>
+      </symbol>
+
+      <!-- Íconos de trazo (stroke heredado del <svg> que los usa) -->
+      <symbol id="ic-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="ic-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+      <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="ic-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+      <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="ic-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="ic-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    </defs>
+  </svg>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Saltar al contenido</a>
+
+  <!-- =========================================================
+       1. NAVBAR FIJA
+       ========================================================= -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/70 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Principal">
+      <a href="#top" class="flex items-center gap-3" aria-label="Imperio Tech, ir al inicio">
+        <svg class="h-9 w-9" aria-hidden="true"><use href="#logo-it"/></svg>
+        <span class="text-sm font-extrabold tracking-[0.18em]">IMPERIO TECH</span>
+      </a>
+
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a class="nav-link text-sm text-mute transition-colors hover:text-smoke aria-[current=true]:text-gold" href="#servicios">Servicios</a></li>
+        <li><a class="nav-link text-sm text-mute transition-colors hover:text-smoke aria-[current=true]:text-gold" href="#proyectos">Proyectos</a></li>
+        <li><a class="nav-link text-sm text-mute transition-colors hover:text-smoke aria-[current=true]:text-gold" href="#cotizador">Cotizador</a></li>
+        <li><a class="nav-link text-sm text-mute transition-colors hover:text-smoke aria-[current=true]:text-gold" href="#proceso">Proceso</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Quiero hacerles una consulta." target="_blank" rel="noopener noreferrer"
+           class="hidden rounded-[10px] bg-gold px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-gold-hover sm:inline-flex">Consultar ahora</a>
+        <button id="menu-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line text-smoke md:hidden"
+                aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg id="ic-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#ic-menu"/></svg>
+          <svg id="ic-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="hidden border-t border-line bg-ink/95 backdrop-blur-xl md:hidden">
+      <ul class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
+        <li><a class="block rounded-lg px-3 py-3 text-base text-smoke hover:bg-coal" href="#servicios">Servicios</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-base text-smoke hover:bg-coal" href="#proyectos">Proyectos</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-base text-smoke hover:bg-coal" href="#cotizador">Cotizador</a></li>
+        <li><a class="block rounded-lg px-3 py-3 text-base text-smoke hover:bg-coal" href="#proceso">Proceso</a></li>
+        <li class="pt-2">
+          <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Quiero hacerles una consulta." target="_blank" rel="noopener noreferrer"
+             class="block rounded-[10px] bg-gold px-4 py-3 text-center text-base font-bold text-ink hover:bg-gold-hover">Consultar ahora</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         2. HERO
+         ========================================================= -->
+    <section class="relative overflow-hidden pb-20 pt-32 lg:pb-28 lg:pt-40">
+      <div class="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full opacity-30 blur-3xl" style="background: radial-gradient(circle, #D4AF37 0%, transparent 65%)" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-coal px-3.5 py-1.5 text-xs text-mute">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true"></span>
+            Río Cuarto, Córdoba • Desarrollo &amp; Diseño Digital
+          </p>
+
+          <h1 class="mt-6 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+            Impulsamos tu negocio con sistemas, apps y webs a medida.
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-mute">
+            Creamos herramientas digitales rápidas, desde landing pages y catálogos hasta sistemas completos de gestión y apps Android que funcionan bien incluso en los equipos que ya tenés.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Me gustaría pedir un presupuesto." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-6 py-3.5 font-bold text-ink transition-colors hover:bg-gold-hover">
+              Pedir presupuesto
+            </a>
+            <a href="#proyectos"
+               class="inline-flex items-center justify-center rounded-[10px] border border-line px-6 py-3.5 font-semibold text-smoke transition-colors hover:border-gold/60 hover:text-gold">
+              Explorar proyectos
+            </a>
+          </div>
+
+          <!-- Indicadores de confianza -->
+          <ul class="mt-12 grid gap-5 border-t border-line pt-6 sm:grid-cols-3">
+            <li class="flex gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-check"/></svg>
+              <div><p class="text-sm font-semibold">Sistemas en producción</p><p class="mt-0.5 text-xs text-mute">Funcionando en negocios reales</p></div>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-check"/></svg>
+              <div><p class="text-sm font-semibold">Soporte directo</p><p class="mt-0.5 text-xs text-mute">Hablás con quien lo desarrolla</p></div>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-check"/></svg>
+              <div><p class="text-sm font-semibold">100% a medida</p><p class="mt-0.5 text-xs text-mute">Sin plantillas genéricas</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Visual: corona y monograma que se dibujan al cargar -->
+        <div class="lg:col-span-5" aria-hidden="true">
+          <div class="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-line bg-coal">
+            <div class="grid-bg absolute inset-0 opacity-70"></div>
+            <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, rgba(212,175,55,.14), transparent 60%)"></div>
+            <svg viewBox="0 0 48 48" class="absolute inset-0 m-auto h-[62%] w-[62%]" fill="none">
+              <path class="draw" pathLength="1" d="M12 19 14 10 20 15 24 8 28 15 34 10 36 19Z" stroke="#D4AF37" stroke-width=".7" stroke-linejoin="round"/>
+              <circle class="fillin" cx="14" cy="10" r=".8" fill="#D4AF37"/>
+              <circle class="fillin" cx="24" cy="8" r=".8" fill="#D4AF37"/>
+              <circle class="fillin" cx="34" cy="10" r=".8" fill="#D4AF37"/>
+              <path class="draw fillin" pathLength="1" d="M14 27h4v13h-4zM22 27h14v4h-5v9h-4v-9h-5z" stroke="#D4AF37" stroke-width=".5" stroke-linejoin="round" fill="#D4AF37"/>
+            </svg>
+            <p class="absolute bottom-4 left-5 font-mono text-[11px] text-mute">Río Cuarto, Córdoba</p>
+            <p class="absolute bottom-4 right-5 font-mono text-[11px] text-mute">33°07′ S&nbsp; 64°21′ O</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SERVICIOS
+         ========================================================= -->
+    <section id="servicios" class="border-t border-line py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Lo que construimos para tu negocio</h2>
+          <p class="mt-4 text-lg leading-relaxed text-mute">Cuatro áreas de trabajo, un mismo criterio: soluciones simples de usar, rápidas y pensadas para cómo funciona tu comercio todos los días.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-12">
+          <!-- 01 -->
+          <article class="group rounded-2xl border border-line bg-coal p-7 transition-colors hover:border-gold/40 lg:col-span-7">
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-sm text-gold">01</span>
+              <svg class="h-6 w-6 text-mute transition-colors group-hover:text-gold" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-web"/></svg>
+            </div>
+            <h3 class="mt-8 text-xl font-bold">Desarrollo Web &amp; Landing Pages</h3>
+            <p class="mt-3 max-w-lg leading-relaxed text-mute">Sitios modernos, rápidos y adaptados al celular, orientados a convertir visitas en clientes.</p>
+            <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-mute">
+              <li class="rounded-full border border-line px-3 py-1">Landing pages</li>
+              <li class="rounded-full border border-line px-3 py-1">Catálogos online</li>
+              <li class="rounded-full border border-line px-3 py-1">Sitios institucionales</li>
+            </ul>
+          </article>
+
+          <!-- 02 -->
+          <article class="group rounded-2xl border border-line bg-coal p-7 transition-colors hover:border-gold/40 lg:col-span-5">
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-sm text-gold">02</span>
+              <svg class="h-6 w-6 text-mute transition-colors group-hover:text-gold" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-phone"/></svg>
+            </div>
+            <h3 class="mt-8 text-xl font-bold">Apps Android &amp; PWAs</h3>
+            <p class="mt-3 leading-relaxed text-mute">Aplicaciones móviles instalables (APK) o progresivas, optimizadas para dispositivos comerciales y para el hardware que ya tenés.</p>
+            <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-mute">
+              <li class="rounded-full border border-line px-3 py-1">APK</li>
+              <li class="rounded-full border border-line px-3 py-1">PWA</li>
+              <li class="rounded-full border border-line px-3 py-1">Equipos antiguos</li>
+            </ul>
+          </article>
+
+          <!-- 03 -->
+          <article class="group rounded-2xl border border-line bg-coal p-7 transition-colors hover:border-gold/40 lg:col-span-5">
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-sm text-gold">03</span>
+              <svg class="h-6 w-6 text-mute transition-colors group-hover:text-gold" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-grid"/></svg>
+            </div>
+            <h3 class="mt-8 text-xl font-bold">Sistemas de Gestión a Medida</h3>
+            <p class="mt-3 leading-relaxed text-mute">Plataformas de turnos, control de caja (POS), logística y cadetería, gestión de préstamos y bases de datos en tiempo real.</p>
+            <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-mute">
+              <li class="rounded-full border border-line px-3 py-1">Turnos</li>
+              <li class="rounded-full border border-line px-3 py-1">POS</li>
+              <li class="rounded-full border border-line px-3 py-1">Tiempo real</li>
+            </ul>
+          </article>
+
+          <!-- 04 -->
+          <article class="group rounded-2xl border border-line bg-coal p-7 transition-colors hover:border-gold/40 lg:col-span-7">
+            <div class="flex items-start justify-between">
+              <span class="font-mono text-sm text-gold">04</span>
+              <svg class="h-6 w-6 text-mute transition-colors group-hover:text-gold" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-pen"/></svg>
+            </div>
+            <h3 class="mt-8 text-xl font-bold">Diseño Gráfico &amp; Branding</h3>
+            <p class="mt-3 max-w-lg leading-relaxed text-mute">Identidad visual, logos, catálogos digitales interactivos, flyers promocionales y piezas para redes sociales.</p>
+            <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-mute">
+              <li class="rounded-full border border-line px-3 py-1">Logos e identidad</li>
+              <li class="rounded-full border border-line px-3 py-1">Catálogos digitales</li>
+              <li class="rounded-full border border-line px-3 py-1">Redes sociales</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PORTFOLIO
+         ========================================================= -->
+    <section id="proyectos" class="border-t border-line py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Proyectos que ya están en marcha</h2>
+            <p class="mt-4 text-lg leading-relaxed text-mute">Webs, apps y sistemas que resuelven problemas concretos de comercios, emprendimientos e instituciones.</p>
+          </div>
+
+          <div id="filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por categoría">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn rounded-full border border-line px-4 py-2 text-sm font-semibold text-mute transition-colors hover:text-smoke aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink">Todos</button>
+            <button type="button" data-filter="web" aria-pressed="false" class="filter-btn rounded-full border border-line px-4 py-2 text-sm font-semibold text-mute transition-colors hover:text-smoke aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink">Webs</button>
+            <button type="button" data-filter="android" aria-pressed="false" class="filter-btn rounded-full border border-line px-4 py-2 text-sm font-semibold text-mute transition-colors hover:text-smoke aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink">Apps Android</button>
+            <button type="button" data-filter="sistemas" aria-pressed="false" class="filter-btn rounded-full border border-line px-4 py-2 text-sm font-semibold text-mute transition-colors hover:text-smoke aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink">Sistemas</button>
+          </div>
+        </div>
+
+        <!-- Las tarjetas se generan desde el array PROJECTS (ver script) -->
+        <div id="project-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. COTIZADOR INTERACTIVO
+         ========================================================= -->
+    <section id="cotizador" class="border-t border-line py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Armá tu consulta</h2>
+          <p class="mt-4 text-lg leading-relaxed text-mute">Elegí qué necesitás y te dejamos el mensaje listo para enviar por WhatsApp. Podés revisarlo y editarlo antes de mandarlo.</p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-5">
+          <form id="quote-form" class="space-y-8 lg:col-span-3" novalidate>
+            <fieldset>
+              <legend class="mb-3 text-sm font-semibold">Tipo de proyecto</legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block cursor-pointer">
+                  <input type="radio" name="tipo" value="Página Web / Landing" class="peer sr-only" checked>
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Página Web / Landing</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="radio" name="tipo" value="App Android" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">App Android</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="radio" name="tipo" value="Sistema a Medida" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Sistema a Medida</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="radio" name="tipo" value="Diseño Gráfico / Pack Redes" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Diseño Gráfico / Pack Redes</span>
+                </label>
+                <label class="block cursor-pointer sm:col-span-2">
+                  <input type="radio" name="tipo" value="Combo Web + Diseño" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Combo Web + Diseño</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="mb-3 text-sm font-semibold">Características opcionales</legend>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <label class="block cursor-pointer">
+                  <input type="checkbox" name="feat" value="Catálogo / Carrito" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Catálogo / Carrito</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="checkbox" name="feat" value="Panel de administración" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Panel de administración</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="checkbox" name="feat" value="Base de datos en tiempo real" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Base de datos en tiempo real</span>
+                </label>
+                <label class="block cursor-pointer">
+                  <input type="checkbox" name="feat" value="Diseño de logo / identidad" class="peer sr-only">
+                  <span class="block rounded-xl border border-line bg-coal px-4 py-3.5 text-sm transition-colors hover:border-gold/40 peer-checked:border-gold peer-checked:bg-gold/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">Diseño de logo / identidad</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="space-y-5">
+              <div>
+                <label for="negocio" class="mb-2 block text-sm font-semibold">Nombre de tu negocio</label>
+                <input id="negocio" type="text" autocomplete="organization" maxlength="80" placeholder="Ej.: Kiosco Don Pepe"
+                       class="w-full rounded-[10px] border border-line bg-coal px-4 py-3 text-smoke placeholder:text-mute/60 focus:border-gold focus:outline-none aria-[invalid=true]:border-red-400">
+                <p id="negocio-error" class="mt-2 hidden text-sm text-red-400" role="alert">Escribí el nombre de tu negocio para armar la consulta.</p>
+              </div>
+              <div>
+                <label for="descripcion" class="mb-2 block text-sm font-semibold">Contanos brevemente qué necesitás</label>
+                <textarea id="descripcion" rows="4" maxlength="500" placeholder="Ej.: Quiero que mis clientes puedan ver el menú y hacer pedidos desde el celular."
+                          class="w-full resize-y rounded-[10px] border border-line bg-coal px-4 py-3 text-smoke placeholder:text-mute/60 focus:border-gold focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <a id="send-wa" href="#cotizador" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-gold px-6 py-4 font-bold text-ink transition-colors hover:bg-gold-hover sm:w-auto">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-chat"/></svg>
+                Enviar consulta por WhatsApp
+              </a>
+              <p class="mt-3 text-xs text-mute">Se abre WhatsApp con el mensaje armado. No se envía nada hasta que vos lo mandes.</p>
+            </div>
+          </form>
+
+          <!-- Vista previa del mensaje -->
+          <aside class="lg:col-span-2" aria-label="Vista previa del mensaje">
+            <div class="rounded-2xl border border-line bg-coal p-5 lg:sticky lg:top-24">
+              <p class="font-mono text-xs text-mute">Vista previa del mensaje</p>
+              <pre id="msg-preview" class="mt-4 whitespace-pre-wrap break-words font-mono text-[13px] leading-relaxed text-smoke/90"></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CÓMO TRABAJAMOS
+         ========================================================= -->
+    <section id="proceso" class="border-t border-line py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="max-w-2xl">
+          <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">Cómo trabajamos</h2>
+          <p class="mt-4 text-lg leading-relaxed text-mute">Un proceso claro, con comunicación directa en cada etapa y sin sorpresas.</p>
+        </div>
+
+        <ol class="relative mt-12 grid gap-5 md:grid-cols-3">
+          <li class="rounded-2xl border border-line bg-coal p-7">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 font-mono text-sm text-gold">01</span>
+            <h3 class="mt-6 text-lg font-bold">Diagnóstico y Presupuesto</h3>
+            <p class="mt-3 leading-relaxed text-mute">Nos contás qué necesitás por WhatsApp y definimos el alcance.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-coal p-7">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 font-mono text-sm text-gold">02</span>
+            <h3 class="mt-6 text-lg font-bold">Diseño y Desarrollo</h3>
+            <p class="mt-3 leading-relaxed text-mute">Construimos tu solución mostrándote avances reales paso a paso.</p>
+          </li>
+          <li class="rounded-2xl border border-line bg-coal p-7">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/50 font-mono text-sm text-gold">03</span>
+            <h3 class="mt-6 text-lg font-bold">Lanzamiento y Soporte</h3>
+            <p class="mt-3 leading-relaxed text-mute">Publicamos tu web o instalamos tu app lista para operar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       7. FOOTER + CONTACTO
+       ========================================================= -->
+  <footer id="contacto" class="border-t border-line bg-coal/40">
+    <div class="mx-auto max-w-6xl px-5 py-16">
+      <div class="flex flex-col gap-8 border-b border-line pb-14 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-xl">
+          <h2 class="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">¿Tenés un proyecto en mente?</h2>
+          <p class="mt-4 text-lg leading-relaxed text-mute">Escribinos y lo charlamos. Te respondemos con una propuesta clara y sin vueltas.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Tengo un proyecto en mente y quiero charlarlo." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-gold px-6 py-3.5 font-bold text-ink transition-colors hover:bg-gold-hover">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-chat"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <a href="https://www.instagram.com/imperio.techrc/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 rounded-[10px] border border-line px-6 py-3.5 font-semibold transition-colors hover:border-gold/60 hover:text-gold">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-ig"/></svg>
+            Ver Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="grid gap-12 pt-14 md:grid-cols-3">
+        <div>
+          <a href="#top" class="inline-flex items-center gap-3" aria-label="Imperio Tech, volver arriba">
+            <svg class="h-10 w-10" aria-hidden="true"><use href="#logo-it"/></svg>
+            <span class="text-sm font-extrabold tracking-[0.18em]">IMPERIO TECH</span>
+          </a>
+          <p class="mt-5 max-w-xs leading-relaxed text-mute">Desarrollo web, apps Android, sistemas de gestión y diseño gráfico para comercios, emprendimientos e instituciones.</p>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold">Contacto</h3>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li>
+              <a href="https://www.instagram.com/imperio.techrc/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-mute transition-colors hover:text-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-ig"/></svg>
+                @imperio.techrc
+              </a>
+            </li>
+            <li class="flex flex-wrap items-center gap-3">
+              <a href="mailto:imperiotech.rc@gmail.com" class="inline-flex items-center gap-3 text-mute transition-colors hover:text-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-mail"/></svg>
+                imperiotech.rc@gmail.com
+              </a>
+              <button id="copy-email" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-mute transition-colors hover:border-gold/60 hover:text-gold">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-copy"/></svg>
+                Copiar correo
+              </button>
+            </li>
+            <li>
+              <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Quiero hacerles una consulta." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 text-mute transition-colors hover:text-gold">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-chat"/></svg>
+                WhatsApp
+              </a>
+            </li>
+            <li class="inline-flex items-center gap-3 text-mute">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-pin"/></svg>
+              Río Cuarto, Córdoba, Argentina
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold">Navegación</h3>
+          <ul class="mt-5 space-y-3 text-sm text-mute">
+            <li><a class="transition-colors hover:text-gold" href="#servicios">Servicios</a></li>
+            <li><a class="transition-colors hover:text-gold" href="#proyectos">Proyectos</a></li>
+            <li><a class="transition-colors hover:text-gold" href="#cotizador">Cotizador</a></li>
+            <li><a class="transition-colors hover:text-gold" href="#proceso">Proceso</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="mt-14 border-t border-line pt-6 text-xs text-mute">© <span id="year">2026</span> Imperio Tech. Hecho en Río Cuarto, Córdoba.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Quiero hacerles una consulta." target="_blank" rel="noopener noreferrer"
+     aria-label="Escribinos por WhatsApp"
+     class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gold text-ink shadow-lg shadow-black/40 transition-colors hover:bg-gold-hover"
+     style="margin-bottom: env(safe-area-inset-bottom, 0px)">
+    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-chat"/></svg>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" data-show="false" role="status" aria-live="polite"
+       class="fixed bottom-24 left-1/2 z-[80] -translate-x-1/2 rounded-[10px] border border-gold/40 bg-coal px-5 py-3 text-sm text-smoke shadow-xl shadow-black/50"></div>
+
+  <!-- =========================================================
+       MODAL DE PROYECTO (detalles + galería de capturas)
+       ========================================================= -->
+  <div id="modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-close></div>
+
+    <div class="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-y-auto rounded-2xl border border-line bg-coal lg:flex-row lg:overflow-hidden">
+      <button type="button" data-close aria-label="Cerrar"
+              class="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-ink/80 text-smoke backdrop-blur transition-colors hover:border-gold/60 hover:text-gold">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="#ic-x"/></svg>
+      </button>
+
+      <!-- Galería -->
+      <div class="bg-ink lg:w-[58%] lg:shrink-0">
+        <div id="stage" class="relative h-[46vh] min-h-[260px] w-full overflow-hidden lg:h-[64vh]">
+          <div id="stage-fallback" class="absolute inset-0"></div>
+          <img id="stage-img" alt="" class="absolute inset-0 h-full w-full object-contain">
+          <button id="g-prev" type="button" aria-label="Captura anterior"
+                  class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-ink/80 text-smoke backdrop-blur transition-colors hover:border-gold/60 hover:text-gold">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-left"/></svg>
+          </button>
+          <button id="g-next" type="button" aria-label="Captura siguiente"
+                  class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-ink/80 text-smoke backdrop-blur transition-colors hover:border-gold/60 hover:text-gold">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ic-right"/></svg>
+          </button>
+          <p id="g-counter" class="absolute bottom-3 left-3 rounded-full bg-ink/80 px-3 py-1 font-mono text-xs text-mute backdrop-blur" aria-live="polite"></p>
+        </div>
+        <div id="g-thumbs" class="flex gap-2 overflow-x-auto border-t border-line p-3"></div>
+      </div>
+
+      <!-- Información -->
+      <div class="flex flex-1 flex-col p-6 sm:p-8 lg:overflow-y-auto">
+        <p id="modal-cat" class="font-mono text-xs text-gold"></p>
+        <h3 id="modal-title" class="mt-2 text-2xl font-extrabold tracking-tight"></h3>
+        <p id="modal-sub" class="mt-1 text-sm text-mute"></p>
+        <p id="modal-desc" class="mt-5 leading-relaxed text-smoke/90"></p>
+        <p id="modal-problem" class="mt-4 leading-relaxed text-mute"></p>
+        <ul id="modal-tags" class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-mute"></ul>
+        <div id="modal-actions" class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       CONFIGURACIÓN GLOBAL
+       ----------------------------------------------------------
+       WHATSAPP_NUMBER: formato internacional sin "+" ni espacios.
+       Argentina (celular): 549 + código de área sin 0 + número sin 15.
+       Ej.: Río Cuarto (358) → "5493581234567"
+       Es el ÚNICO lugar que hay que editar cuando tengas el chip.
+       ========================================================== */
+    const WHATSAPP_NUMBER = "5493580000000";
+
+    const EMAIL = "imperiotech.rc@gmail.com";
+
+    /* Aviso en consola mientras el número siga siendo el de ejemplo */
+    if (/0{7}$/.test(WHATSAPP_NUMBER)) {
+      console.warn("[Imperio Tech] WHATSAPP_NUMBER todavía es el número de ejemplo. Reemplazalo antes de publicar.");
+    }
+
+    /* Arma el link de WhatsApp con un mensaje ya codificado */
+    const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    /* ==========================================================
+       PROYECTOS
+       cats[0] define la etiqueta visible; el resto solo afecta filtros.
+       images: rutas listas en ./assets/proyectos/. Si un archivo no existe,
+       se muestra un fallback visual elegante automáticamente.
+       live: dejalo en "" si todavía no hay demo; el botón pasa a "Pedir demo".
+       ========================================================== */
+    const PROJECTS = [
+      {
+        id: "liga",
+        cats: ["web"],
+        title: "Liga Niños Unidos del Sur",
+        subtitle: "Web oficial & gestión deportiva",
+        desc: "Sitio web institucional completo para liga regional de fútbol con tablas de posiciones, resultados, goleadores y comunicación oficial.",
+        problem: "Resuelve: la información oficial de la liga en un solo lugar, siempre actualizada y accesible desde cualquier celular.",
+        tags: ["Web Institucional", "Base de Datos", "Diseño Deportivo"],
+        live: "https://liganinosunidosdelsur.com.ar/",
+        images: [
+          "./assets/proyectos/liga-ninos-unidos-1.jpeg",
+          "./assets/proyectos/liga-ninos-unidos-2.jpeg",
+          "./assets/proyectos/liga-ninos-unidos-3.jpeg"
+        ]
+      },
+      {
+        id: "burger-web",
+        cats: ["web"],
+        title: "Burger Piola Web",
+        subtitle: "Catálogo & pedidos gastronómicos",
+        desc: "Plataforma web moderna para hamburguesería con menú digital atractivo, armado de pedidos y experiencia optimizada para celular.",
+        problem: "Resuelve: que los clientes vean el menú y armen su pedido desde el celular, de forma rápida y sin confusiones.",
+        tags: ["Web Gastronómica", "UI/UX", "Mobile First"],
+        live: "https://burgerpiola.netlify.app/",
+        images: ["./assets/proyectos/burger-piola-web-1.jpeg"]
+      },
+      {
+        id: "burger-pos",
+        cats: ["android", "sistemas"],
+        title: "Burger Piola POS",
+        subtitle: "App Android de caja y comandas",
+        desc: "Aplicación nativa Android optimizada incluso para tablets y dispositivos antiguos, diseñada para controlar la caja en tienda, armar combos, emitir tickets y generar reportes diarios y mensuales.",
+        problem: "Resuelve: el control de caja y las comandas del local, sin depender de equipos caros ni de hardware nuevo.",
+        tags: ["App Android (APK)", "Sistema POS", "Control de Caja"],
+        live: "",
+        images: ["./assets/proyectos/burger-piola-pos-1.jpeg"]
+      },
+      {
+        id: "barbertrack",
+        cats: ["sistemas"],
+        title: "BarberTrack",
+        subtitle: "Administración de barbería",
+        desc: "Aplicación web progresiva (PWA) mobile-first para registrar servicios de barbería, controlar ingresos diarios, semanales y mensuales y organizar la operación del local.",
+        problem: "Resuelve: saber cuánto se factura cada día, semana y mes sin llevar cuentas en papel.",
+        tags: ["PWA", "Gestión Comercial", "Finanzas"],
+        live: "https://maxipro315-sketch.github.io/BarberStrack/",
+        images: ["./assets/proyectos/barbertrack-1.jpeg"]
+      },
+      {
+        id: "leon",
+        cats: ["android", "sistemas"],
+        title: "El León App & León Central",
+        subtitle: "Sistema de logística y cadetería",
+        desc: "Ecosistema completo compuesto por central web de despacho y app Android para cadetes, permitiendo asignar pedidos y controlar envíos y flota en tiempo real.",
+        problem: "Resuelve: la coordinación entre quien despacha y quien reparte, con cada envío a la vista en el momento.",
+        tags: ["App Android", "Panel Central Web", "Tiempo Real"],
+        live: "",
+        images: ["./assets/proyectos/leon-central-1.jpeg"]
+      },
+      {
+        id: "turnopro",
+        cats: ["sistemas", "web"],
+        title: "TurnoPro",
+        subtitle: "Control de turnos y agenda",
+        desc: "Plataforma web multi-negocio para gestión de agendas, reservas online y administración de clientes de forma ordenada.",
+        problem: "Resuelve: la agenda y las reservas de cada negocio en un panel claro, sin cruces de horarios.",
+        tags: ["Web App", "Reservas Online", "Panel Admin"],
+        live: "",
+        images: [
+          "./assets/proyectos/turnopro-1.jpeg",
+          "./assets/proyectos/turnopro-2.jpeg",
+          "./assets/proyectos/turnopro-3.jpeg"
+        ]
+      },
+      {
+        id: "micartera",
+        cats: ["android", "sistemas"],
+        title: "Mi Cartera",
+        subtitle: "App de gestión de préstamos",
+        desc: "Aplicación móvil para administración de clientes, seguimiento de cuotas, cálculos de préstamos y emisión de comprobantes digitales.",
+        problem: "Resuelve: el seguimiento de cuotas y clientes, con los cálculos hechos y comprobantes listos para compartir.",
+        tags: ["App Android", "Gestión Financiera", "Comprobantes PDF"],
+        live: "",
+        images: [
+          "./assets/proyectos/micartera-1.jpeg",
+          "./assets/proyectos/micartera-2.jpeg",
+          "./assets/proyectos/micartera-3.jpeg",
+          "./assets/proyectos/micartera-4.jpeg"
+        ]
+      }
+    ];
+
+    const CAT_LABEL = { web: "Web", android: "App Android", sistemas: "Sistema" };
+    const CAT_ICON  = { web: "ic-web", android: "ic-phone", sistemas: "ic-grid" };
+
+    /* ---------- Utilidades ---------- */
+    const $  = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+    const icon = (id, cls = "h-5 w-5", sw = 1.8) =>
+      `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+    /* Fallback visual cuando todavía no hay captura cargada */
+    function fallbackHTML(p) {
+      return `
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-coal to-ink">
+          <div class="grid-bg absolute inset-0 opacity-50"></div>
+          <div class="relative flex h-14 w-14 items-center justify-center rounded-xl border border-gold/30 bg-ink/60 text-gold">
+            ${icon(CAT_ICON[p.cats[0]], "h-7 w-7", 1.5)}
+          </div>
+          <p class="relative font-mono text-[11px] text-mute">Captura próximamente</p>
+        </div>`;
+    }
+
+    /* ==========================================================
+       RENDER DEL PORTFOLIO
+       ========================================================== */
+    const grid = $("#project-grid");
+
+    function cardHTML(p) {
+      const hasGallery = p.images.length > 1;
+      const demo = p.live
+        ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-gold px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-gold-hover">Ver demo en vivo ${icon("ic-ext", "h-4 w-4", 2)}</a>`
+        : `<a href="#contacto" data-wa="Hola, Imperio Tech! 👋 Me gustaría ver una demo de ${p.title}." target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-gold/50 px-4 py-2.5 text-sm font-bold text-gold transition-colors hover:bg-gold/10">Pedir una demo</a>`;
+
+      return `
+        <article class="project-card group flex flex-col overflow-hidden rounded-2xl border border-line bg-coal transition-colors hover:border-gold/40" data-cats="${p.cats.join(" ")}">
+          <button type="button" data-open="${p.id}" aria-label="Ver detalles de ${p.title}" class="relative block aspect-[16/10] w-full overflow-hidden bg-ink text-left">
+            ${fallbackHTML(p)}
+            <img src="${p.images[0]}" alt="Captura de ${p.title}" loading="lazy" decoding="async" data-thumb
+                 class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+            <span class="absolute left-3 top-3 rounded-full border border-line bg-ink/80 px-3 py-1 font-mono text-[11px] text-gold backdrop-blur">${CAT_LABEL[p.cats[0]]}</span>
+          </button>
+
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-bold leading-snug">${p.title}</h3>
+            <p class="mt-0.5 text-sm text-mute">${p.subtitle}</p>
+            <p class="mt-4 text-sm leading-relaxed text-mute">${p.desc}</p>
+            <p class="mt-3 text-sm leading-relaxed text-smoke/80">${p.problem.replace("Resuelve:", "<span class='text-gold'>Resuelve:</span>")}</p>
+
+            <ul class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-mute">
+              ${p.tags.map(t => `<li class="rounded-full border border-line px-2.5 py-1">${t}</li>`).join("")}
+            </ul>
+
+            <div class="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
+              ${demo}
+              <button type="button" data-open="${p.id}" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-line px-4 py-2.5 text-sm font-semibold text-smoke transition-colors hover:border-gold/60 hover:text-gold">${hasGallery ? "Ver capturas" : "Ver detalles"}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    grid.innerHTML = PROJECTS.map(cardHTML).join("");
+
+    /* Si una captura no existe (404), se elimina y queda el fallback */
+    $$("img[data-thumb]", grid).forEach(img => {
+      const drop = () => img.remove();
+      img.addEventListener("error", drop, { once: true });
+      if (img.complete && img.naturalWidth === 0) drop();
+    });
+
+    /* ---------- Filtros ---------- */
+    const filterBtns = $$(".filter-btn");
+    function applyFilter(cat) {
+      filterBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === cat)));
+      $$(".project-card", grid).forEach(card => {
+        const show = cat === "all" || card.dataset.cats.split(" ").includes(cat);
+        card.classList.toggle("hidden", !show);
+        card.classList.toggle("flex", show);
+        if (show) { card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
+      });
+    }
+    filterBtns.forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+
+    /* ==========================================================
+       MODAL + GALERÍA
+       ========================================================== */
+    const modal = $("#modal");
+    const stageImg = $("#stage-img");
+    const stageFallback = $("#stage-fallback");
+    const gPrev = $("#g-prev"), gNext = $("#g-next"), gCounter = $("#g-counter"), gThumbs = $("#g-thumbs");
+    let current = null, idx = 0, lastFocus = null;
+
+    function showImage(i) {
+      const p = current;
+      idx = (i + p.images.length) % p.images.length;
+      stageImg.style.visibility = "visible";
+      stageImg.onerror = () => { stageImg.style.visibility = "hidden"; };
+      stageImg.alt = `Captura ${idx + 1} de ${p.title}`;
+      stageImg.src = p.images[idx];
+      gCounter.textContent = `${idx + 1} / ${p.images.length}`;
+      $$("[data-thumb-i]", gThumbs).forEach(t => {
+        const on = Number(t.dataset.thumbI) === idx;
+        t.classList.toggle("border-gold", on);
+        t.classList.toggle("border-line", !on);
+        t.setAttribute("aria-current", String(on));
+      });
+    }
+
+    function openModal(id, trigger) {
+      current = PROJECTS.find(p => p.id === id);
+      if (!current) return;
+      const p = current;
+      lastFocus = trigger || document.activeElement;
+
+      $("#modal-cat").textContent = p.cats.map(c => CAT_LABEL[c]).join(" · ");
+      $("#modal-title").textContent = p.title;
+      $("#modal-sub").textContent = p.subtitle;
+      $("#modal-desc").textContent = p.desc;
+      $("#modal-problem").textContent = p.problem;
+      $("#modal-tags").innerHTML = p.tags.map(t => `<li class="rounded-full border border-line px-2.5 py-1">${t}</li>`).join("");
+
+      const multi = p.images.length > 1;
+      stageFallback.innerHTML = fallbackHTML(p);
+      gPrev.classList.toggle("hidden", !multi);
+      gNext.classList.toggle("hidden", !multi);
+      gCounter.classList.toggle("hidden", !multi);
+      gThumbs.classList.toggle("hidden", !multi);
+      gThumbs.innerHTML = multi ? p.images.map((src, i) => `
+        <button type="button" data-thumb-i="${i}" aria-label="Ver captura ${i + 1}" class="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-coal">
+          <img src="${src}" alt="" loading="lazy" class="h-full w-full object-cover object-top" onerror="this.remove()">
+        </button>`).join("") : "";
+
+      const demo = p.live
+        ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-gold px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-gold-hover">Ver demo en vivo ${icon("ic-ext", "h-4 w-4", 2)}</a>`
+        : `<a href="${waLink(`Hola, Imperio Tech! 👋 Me gustaría ver una demo de ${p.title}.`)}" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-gold/50 px-5 py-3 text-sm font-bold text-gold transition-colors hover:bg-gold/10">Pedir una demo</a>`;
+      $("#modal-actions").innerHTML = demo + `
+        <a href="${waLink(`Hola, Imperio Tech! 👋 Vi el proyecto ${p.title} y quiero algo parecido para mi negocio.`)}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex flex-1 items-center justify-center rounded-[10px] border border-line px-5 py-3 text-sm font-semibold transition-colors hover:border-gold/60 hover:text-gold">Quiero algo así</a>`;
+
+      showImage(0);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      $("[data-close].absolute.right-3", modal).focus();
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      stageImg.removeAttribute("src");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      current = null;
+    }
+
+    /* Delegación de eventos del portfolio y del modal */
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open]");
+      if (btn) openModal(btn.dataset.open, btn);
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) closeModal();
+      const t = e.target.closest("[data-thumb-i]");
+      if (t) showImage(Number(t.dataset.thumbI));
+    });
+    gPrev.addEventListener("click", () => showImage(idx - 1));
+    gNext.addEventListener("click", () => showImage(idx + 1));
+
+    /* Teclado: Esc cierra, flechas navegan, Tab queda atrapado dentro del modal */
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") { closeModal(); return; }
+      if (current && current.images.length > 1) {
+        if (e.key === "ArrowLeft")  showImage(idx - 1);
+        if (e.key === "ArrowRight") showImage(idx + 1);
+      }
+      if (e.key === "Tab") {
+        const f = $$("a[href], button:not([disabled])", modal).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* Gesto de deslizar en celular */
+    let touchX = null;
+    $("#stage").addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    $("#stage").addEventListener("touchend", (e) => {
+      if (touchX === null || !current || current.images.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showImage(idx + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+
+    /* ==========================================================
+       COTIZADOR: arma el mensaje y lo envía por WhatsApp
+       ========================================================== */
+    const form = $("#quote-form");
+    const inputNegocio = $("#negocio");
+    const inputDesc = $("#descripcion");
+    const errNegocio = $("#negocio-error");
+    const preview = $("#msg-preview");
+    const sendBtn = $("#send-wa");
+
+    function buildMessage() {
+      const tipo = $('input[name="tipo"]:checked', form).value;
+      const feats = $$('input[name="feat"]:checked', form).map(i => i.value);
+      const negocio = inputNegocio.value.trim();
+      const desc = inputDesc.value.trim();
+
+      const lines = [
+        "Hola, Imperio Tech! 👋 Les escribo desde su web para consultar por un proyecto.",
+        "",
+        `*Tipo de proyecto:* ${tipo}`,
+        `*Funciones que me interesan:* ${feats.length ? feats.join(", ") : "Prefiero definirlas con ustedes"}`,
+        `*Negocio:* ${negocio || "(completá el nombre de tu negocio)"}`
+      ];
+      if (desc) lines.push(`*Sobre el proyecto:* ${desc}`);
+      lines.push("", "¿Podemos coordinar para definir el alcance y el presupuesto?");
+      return lines.join("\n");
+    }
+
+    function syncQuote() {
+      const msg = buildMessage();
+      preview.textContent = msg;
+      sendBtn.href = waLink(msg);
+    }
+
+    form.addEventListener("input", () => {
+      if (inputNegocio.value.trim()) {
+        errNegocio.classList.add("hidden");
+        inputNegocio.removeAttribute("aria-invalid");
+      }
+      syncQuote();
+    });
+    form.addEventListener("change", syncQuote);
+    form.addEventListener("submit", (e) => e.preventDefault());
+
+    /* Valida antes de abrir WhatsApp */
+    sendBtn.addEventListener("click", (e) => {
+      if (!inputNegocio.value.trim()) {
+        e.preventDefault();
+        errNegocio.classList.remove("hidden");
+        inputNegocio.setAttribute("aria-invalid", "true");
+        inputNegocio.focus();
+        return;
+      }
+      syncQuote();
+    });
+    syncQuote();
+
+    /* ==========================================================
+       BOTONES DE WHATSAPP: todos los [data-wa] usan WHATSAPP_NUMBER
+       ========================================================== */
+    $$("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); });
+
+    /* ==========================================================
+       TOAST + COPIAR CORREO
+       ========================================================== */
+    const toast = $("#toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.dataset.show = "true";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.dataset.show = "false"; }, 2600);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      /* Fallback para navegadores o contextos sin Clipboard API (p. ej. abrir el archivo directo) */
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) throw new Error("copy failed");
+    }
+
+    $("#copy-email").addEventListener("click", async () => {
+      try {
+        await copyText(EMAIL);
+        showToast("Correo copiado al portapapeles");
+      } catch (_) {
+        showToast(`No pudimos copiarlo. Escribinos a ${EMAIL}`);
+      }
+    });
+
+    /* ==========================================================
+       NAVBAR: menú móvil y link activo según la sección visible
+       ========================================================== */
+    const menuBtn = $("#menu-btn");
+    const mobileMenu = $("#mobile-menu");
+    function setMenu(open) {
+      mobileMenu.classList.toggle("hidden", !open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      $("#ic-open").classList.toggle("hidden", open);
+      $("#ic-close").classList.toggle("hidden", !open);
+    }
+    menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+    $$("a", mobileMenu).forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
+
+    const navLinks = $$(".nav-link");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            navLinks.forEach(l => l.setAttribute("aria-current", String(l.getAttribute("href") === `#${en.target.id}`)));
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      ["servicios", "proyectos", "cotizador", "proceso"].forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+    }
+
+    /* Año del footer */
+    $("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
